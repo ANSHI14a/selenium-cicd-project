@@ -3,27 +3,38 @@ package com.anshika.automation;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class FirstSeleniumTest {
 
     @Test
-    public void openGoogleWebsite() {
+    public void googleTitleTest() {
 
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
 
-        driver.get("https://www.google.com");
+        options.addArguments("--headless=new");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--window-size=1920,1080");
 
-        String actualTitle = driver.getTitle();
+        WebDriver driver = new ChromeDriver(options);
 
-        System.out.println("Page Title: " + actualTitle);
+        try {
+            driver.get("https://www.google.com");
 
-        Assert.assertTrue(
-            actualTitle.contains("Google"),
-            "Google website did not open!"
-        );
+            String title = driver.getTitle();
 
-        driver.quit();
+            System.out.println("Page Title: " + title);
+
+            Assert.assertTrue(
+                title.contains("Google"),
+                "Google title verification failed"
+            );
+
+        } finally {
+            driver.quit();
+        }
     }
 }
